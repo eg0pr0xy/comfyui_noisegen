@@ -2998,8 +2998,10 @@ class TrueChaosNode:
         if num_steps <= 0:
             raise ValueError(f"Invalid number of steps: {num_steps}")
         
-        # Initialize state
-        x, y, z = init_x, init_y, init_z
+        # Initialize state (plain Python floats: numpy scalars make the loop below several times slower)
+        x, y, z = float(init_x), float(init_y), float(init_z)
+        param_a, param_b, param_c = float(param_a), float(param_b), float(param_c)
+        dt = float(dt)
         trajectory = np.zeros((3, num_steps))
         
         # Integration using 4th order Runge-Kutta
@@ -3343,6 +3345,13 @@ class TrueChaosNode:
             n = len(signal)
             if n < 100:
                 return 0.0
+            # This figure is for the report only. On the full signal it took a minute per second of
+            # audio (the spread of the whole signal was recomputed inside a double loop), so it is
+            # estimated on at most 4000 evenly spaced points, with the spread computed once.
+            if n > 4000:
+                signal = np.asarray(signal)[:: n // 4000]
+                n = len(signal)
+            near = 0.1 * float(np.std(signal))
             
             # Calculate local divergence rates
             divergences = []
@@ -3353,7 +3362,7 @@ class TrueChaosNode:
                 nearby_indices = []
                 
                 for j in range(max(0, i - 50), min(n, i + 50)):
-                    if abs(signal[j] - current_point) < 0.1 * np.std(signal) and abs(j - i) > 10:
+                    if abs(signal[j] - current_point) < near and abs(j - i) > 10:
                         nearby_indices.append(j)
                 
                 if len(nearby_indices) > 0:
