@@ -108,7 +108,7 @@ The workflows in `examples/` were saved with an older ComfyUI. If a node opens w
 - **Mixing sources.** Sounds from different places rarely share a sample rate and a length. Put **Match Audio** before a mixer or a morph.
 - **True Chaos** can return peaks above 1.0. Lower `amplitude` or follow it with Match Audio.
 - **Granular Sequencer** returns one pass of its pattern (1 second with the defaults), whatever the length of the input. For long repeating patterns use Phase Pattern.
-- **Speed.** Everything runs on the CPU. On a small two-core machine a minute of the piece above renders in well under a minute.
+- **Speed.** Everything runs on the CPU. On a small two-core machine the 59-second piece above renders in about 35 seconds.
 
 ## Tested
 
